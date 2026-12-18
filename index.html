@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大阪大学野鳥研究会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro">
+
+<div class="hero" aria-hidden="true"><img id="heroImg" alt=""></div>
+
+<!-- 冒頭の演出 -->
+<div class="opening" id="opening">
+  <p class="copy" aria-label="地域に生き 世界を渡る 鳥に習う">
+    <span>地域に生き</span>
+    <span>世界を渡る</span>
+    <span>鳥に習う</span>
+  </p>
+  <button type="button" class="skip" id="skip">skip</button>
+</div>
+
+<button type="button" class="burger" id="burger" aria-label="メニュー" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="メインメニュー">
+  <a href="#home">Home</a>
+  <a href="#activity">Activity</a>
+  <a href="#contact">Contact</a>
+  <a href="#birds">Photo</a>
+</nav>
+
+<div class="page" id="page">
+  <header class="title">
+    <h1>大阪大学野鳥研究会</h1>
+    <p>The University of Osaka Birdwatching Club</p>
+  </header>
+
+  <main>
+    <section class="view" data-view="home">
+      <h2>私たちについて</h2>
+      <p>大阪大学野鳥研究会は、2023年に設立された、阪大キャンパスを中心に野鳥観察を行っているサークルです。</p>
+      <h2>活動内容</h2>
+      <p>主な活動は、昼休みの探鳥会や探鳥遠征、地域の施設や学外の団体が実施する調査・観察会などへの参加です。</p>
+      <h2>入部について</h2>
+      <p>「鳥の名前を全く知らない」「双眼鏡を持っていない」という方も大丈夫です！経験や知識は問いません。</p>
+      <p>大学から新しい趣味を探している方、野鳥が好きな方、初心者から経験者まで大歓迎です。</p>
+      <p>仲間と一緒に、奥の深い鳥の世界を楽しみませんか？<br>新入生はもちろん上回生の入部もお待ちしております！</p>
+      <h2>最近の活動</h2>
+      <p>最近の具体的な活動内容については、X・Instagramで紹介しています。</p>
+      <ul class="sns">
+        <li><a href="https://x.com/ou_yachoken" target="_blank" rel="noopener">X（@ou_yachoken）</a></li>
+        <li><a href="https://www.instagram.com/ou_yachoken" target="_blank" rel="noopener">Instagram（@ou_yachoken）</a></li>
+      </ul>
+    </section>
+
+    <section class="view" data-view="activity" hidden>
+      <h2>昼休みの探鳥会</h2>
+      <p>昼休みに阪大キャンパス内を歩いて、野鳥を観察します。</p>
+      <h2>探鳥遠征</h2>
+      <p>キャンパスを出て、さまざまな場所へ野鳥を見に行きます。</p>
+      <h2>調査・観察会への参加</h2>
+      <p>地域の施設や学外の団体が実施する調査・観察会などに参加しています。</p>
+    </section>
+
+    <section class="view" data-view="contact" hidden>
+      <h2>お問い合わせ</h2>
+      <p>X・Instagramをご覧ください。</p>
+      <ul class="sns">
+        <li><a href="https://x.com/ou_yachoken" target="_blank" rel="noopener">X（@ou_yachoken）</a></li>
+        <li><a href="https://www.instagram.com/ou_yachoken" target="_blank" rel="noopener">Instagram（@ou_yachoken）</a></li>
+      </ul>
+    </section>
+
+    <section class="view" data-view="birds" hidden>
+      <h2>阪大内で見られる鳥</h2>
+      <figure><img src="images/redstart-male.jpg" alt="枝にとまってさえずるジョウビタキのオス" loading="lazy"><figcaption>ジョウビタキ（オス）</figcaption></figure>
+      <figure><img src="images/redstart-female.jpg" alt="枝にとまるジョウビタキのメス" loading="lazy"><figcaption>ジョウビタキ（メス）</figcaption></figure>
+      <figure><img src="images/flycatcher.jpg" alt="枝にとまるコサメビタキ" loading="lazy"><figcaption>コサメビタキ</figcaption></figure>
+      <figure><img src="images/tit.jpg" alt="枝の間からのぞくシジュウカラ" loading="lazy"><figcaption>シジュウカラ</figcaption></figure>
+      <figure><img src="images/pochard.jpg" alt="水面に浮かぶホシハジロのオス" loading="lazy"><figcaption>ホシハジロ（オス）</figcaption></figure>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

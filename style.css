@@ -1,0 +1,143 @@
+:root {
+  /* 文字サイズの基準。スマホは画面幅、PCは480px相当で頭打ち */
+  --u: min(1vw, 4.8px);
+  --hero-h: max(44vh, 280px);
+  --drawer-w: clamp(170px, 42vw, 280px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #000; }
+body {
+  min-height: 100vh;
+  color: #f2f1ec;
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 500;
+}
+body.intro, body.menu-open { overflow: hidden; }
+[hidden] { display: none !important; }
+
+/* ---------- 背景写真 ---------- */
+.hero { position: absolute; inset: 0 0 auto; height: var(--hero-h); overflow: hidden; z-index: 0; }
+.hero img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.95); opacity: 0; transition: opacity 1.5s;
+}
+.hero img.on { opacity: 1; }
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(0,0,0,.65) 75%, #000 100%);
+}
+
+/* ---------- 冒頭の演出（時間は動画に合わせています） ---------- */
+.intro .hero img.on { animation: photo-in 1s .9s both, brighten 1.2s 8.1s forwards; }
+@keyframes photo-in { from { opacity: 0; filter: brightness(.45); } to { opacity: 1; filter: brightness(.45); } }
+@keyframes brighten { from { filter: brightness(.45); } to { filter: brightness(.95); } }
+
+.opening { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+body:not(.intro) .opening { display: none; }
+.copy {
+  position: absolute; top: 14%; left: 50%; translate: -50% 0;
+  width: calc(var(--u) * 58); white-space: nowrap;
+  font-size: calc(var(--u) * 5.8); letter-spacing: .38em; line-height: 1.85;
+  text-shadow: 0 0 12px rgba(0,0,0,.6);
+}
+/* PC版: キャッチコピーを大きく */
+@media (min-width: 600px) {
+  .copy { width: max-content; font-size: clamp(36px, 3.6vw, 60px); }
+}
+.copy > span { display: block; }
+.copy > span:nth-child(2) { padding-left: 1.8em; }
+.copy > span:nth-child(3) { padding-left: 4.1em; }
+.copy i {
+  font-style: normal; display: inline-block;
+  animation:
+    char-in .7s calc(1.8s + var(--i) * .17s) both,
+    char-out .55s calc(7.2s + var(--i) * .025s) forwards;
+}
+@keyframes char-in { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes char-out { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(8px); } }
+
+.skip {
+  position: absolute; right: 6%; bottom: max(4%, env(safe-area-inset-bottom));
+  pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 10px;
+  color: #777; font: inherit; font-size: 15px; letter-spacing: .15em;
+  animation: fade-in .3s .2s both, fade-out .8s 8.4s forwards;
+}
+.skip:hover { color: #ccc; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+/* 演出の後に本文が浮かび上がる */
+.intro .title, .intro .burger { animation: fade-in 1.1s 8.1s both; }
+.intro main { animation: rise 1.2s 8.1s both; }
+.intro .burger { pointer-events: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 本文 ---------- */
+.page { position: relative; z-index: 1; transition: opacity .5s; }
+.title {
+  height: var(--hero-h); max-width: 760px; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center; padding: 20px 4.5% 0;
+  text-shadow: 0 1px 8px rgba(0,0,0,.7);
+}
+.title h1 { font-size: calc(var(--u) * 5.6); font-weight: 700; letter-spacing: .08em; }
+.title p { font: 700 calc(var(--u) * 2.6)/1.4 Helvetica, Arial, sans-serif; }
+/* PC版: サークル名を左端寄りに */
+@media (min-width: 600px) {
+  .title { max-width: none; margin: 0; padding-left: 16px; }
+}
+
+main { max-width: 760px; margin: 0 auto; padding: calc(var(--u) * 12) 5% 80px; }
+.view h2 {
+  display: inline-block; margin-bottom: 12px;
+  font-size: calc(var(--u) * 4.8); font-weight: 500; letter-spacing: .18em;
+  border-bottom: 1px solid currentColor;
+}
+.view p {
+  margin-bottom: calc(var(--u) * 10);
+  font-size: max(13px, calc(var(--u) * 3.45)); letter-spacing: .08em; line-height: 1.95;
+}
+.view { animation: fade-in .6s both; }
+/* 見出しの直後でない段落の間隔は詰める */
+.view p:has(+ p), .view p:has(+ .sns) { margin-bottom: 1em; }
+.sns { list-style: none; margin-bottom: 40px; }
+.sns a {
+  display: inline-block; padding: 8px 0; color: inherit;
+  font-size: max(14px, calc(var(--u) * 3.6)); letter-spacing: .06em; text-underline-offset: 4px;
+}
+figure { margin: 18px 0 32px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 8px; font-size: 14px; letter-spacing: .1em; }
+
+/* ---------- メニュー ---------- */
+.burger {
+  position: fixed; z-index: 4; top: 18px; left: calc(var(--drawer-w) / 2 - 22px);
+  width: 44px; height: 36px; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px;
+}
+.burger span { width: 36px; height: 2px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.5); }
+
+.scrim {
+  position: fixed; inset: 0; z-index: 2; background: rgba(0,0,0,.55);
+  opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s;
+}
+.drawer {
+  position: fixed; z-index: 3; top: 0; bottom: 0; left: 0; width: var(--drawer-w);
+  background: #000; border-right: 1px solid #ddd;
+  padding: calc(16vh) 16px 0 30px; overflow-y: auto;
+  transform: translateX(-101%); visibility: hidden;
+  transition: transform .6s ease, visibility .6s;
+}
+.drawer a {
+  display: block; width: fit-content; margin-bottom: 20px;
+  color: #fff; text-decoration: none; font-size: 14px; font-weight: 700;
+  opacity: 0; transform: translateX(-12px);
+  transition: opacity .2s, transform .2s;
+}
+.menu-open .scrim { opacity: 1; visibility: visible; }
+.menu-open .drawer { transform: none; visibility: visible; }
+.menu-open .drawer a {
+  opacity: 1; transform: none;
+  transition: opacity .4s, transform .4s;
+  transition-delay: calc(.2s + var(--n) * .1s);
+}
+.drawer a:hover, .drawer a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
